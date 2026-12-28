@@ -4,12 +4,15 @@
   "description": "Read-only MCP server for personal finance and banking across Europe and South America",
   "type": "module",
   "license": "MIT",
-  "author": "open-bank-mcp contributors",
+  "author": "manansbdb",
   "repository": {
     "type": "git",
     "url": "https://github.com/manansbdb/open-bank-mcp.git"
   },
   "homepage": "https://github.com/manansbdb/open-bank-mcp#readme",
+  "bugs": {
+    "url": "https://github.com/manansbdb/open-bank-mcp/issues"
+  },
   "keywords": [
     "mcp",
     "model-context-protocol",
@@ -28,7 +31,9 @@
     "dist",
     "assets",
     "README.md",
-    "LICENSE"
+    "LICENSE",
+    "SECURITY.md",
+    "CONTRIBUTING.md"
   ],
   "engines": {
     "node": ">=18"

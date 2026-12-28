@@ -5,7 +5,7 @@
       <Id>STMT-1</Id>
       <Acct>
         <Id>
-          <IBAN>DE89370400440532013000</IBAN>
+          <IBAN>DE89TEST00000000000000</IBAN>
         </Id>
         <Ccy>EUR</Ccy>
         <Nm>Demo SEPA Account</Nm>

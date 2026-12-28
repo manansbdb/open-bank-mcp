@@ -210,11 +210,39 @@ Copy `.env.example`. Live providers stay disabled until credentials exist. This 
 
 ## Security & Privacy
 
-- Strictly read-only banking access.
+**English**
+
+- Strictly read-only banking access. The server never initiates transfers, payments, or account mutations.
 - Secrets, tokens and full IBANs are never logged. Account identifiers are masked.
 - Local HTTP binds to `127.0.0.1`.
 - Demo mode needs no bank connection and no API keys.
+- Local-first and GDPR / LGPD friendly: zero telemetry and no external data collection by this project.
 - Custom rules and budgets stay on your machine (`OPEN_BANK_RULES_PATH`, `OPEN_BANK_BUDGETS_PATH`).
+- See [SECURITY.md](SECURITY.md) for vulnerability disclosure.
+
+**Português**
+
+- Acesso bancário estritamente só de leitura. O servidor nunca inicia transferências, pagamentos ou alterações de conta.
+- Segredos, tokens e IBANs completos nunca são registados. Os identificadores são mascarados.
+- O HTTP local escuta em `127.0.0.1`.
+- O modo demo não precisa de ligação bancária nem de chaves de API.
+- Local-first e alinhado com RGPD / LGPD: zero telemetria e nenhuma recolha externa de dados por este projeto.
+- Regras e orçamentos personalizados ficam na sua máquina.
+- Consulte [SECURITY.md](SECURITY.md) para divulgação responsável de vulnerabilidades.
+
+## Legal, regulatory & trademarks / Aviso legal, regulatório e marcas
+
+**English**
+
+This is an independent open-source project. It is **not affiliated with, endorsed by, or sponsored by** Enable Banking, GoCardless, Pluggy, Belvo, Revolut, AIB, Bank of Ireland, N26, Wise, Nubank, Itaú, Bradesco, Banco do Brasil, Inter, Santander, Millennium BCP, BBVA, Mercado Pago, or any bank or financial institution mentioned in this repository. All trademarks belong to their respective owners.
+
+The software is **strictly read-only**. It is **not financial, tax, or legal advice**. Live access is **BYOK**: you connect only your own accounts, under each provider's terms and under regulated PSD2 / Open Finance consent. You are responsible for complying with those terms and with applicable law.
+
+**Português**
+
+Este é um projeto open-source independente. **Não é afiliado, endossado nem patrocinado** pela Enable Banking, GoCardless, Pluggy, Belvo, Revolut, AIB, Bank of Ireland, N26, Wise, Nubank, Itaú, Bradesco, Banco do Brasil, Inter, Santander, Millennium BCP, BBVA, Mercado Pago, nem por qualquer banco ou instituição financeira mencionada neste repositório. Todas as marcas pertencem aos respetivos titulares.
+
+O software é **estritamente só de leitura**. **Não constitui aconselhamento financeiro, fiscal ou jurídico**. O acesso live é **BYOK**: liga apenas as suas próprias contas, nos termos de cada fornecedor e com consentimento regulado PSD2 / Open Finance. O cumprimento desses termos e da lei aplicável é da sua responsabilidade.
 
 ## Development
 
@@ -223,6 +251,8 @@ npm install
 npm run build
 npm test
 ```
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) to add bank/CSV adapters.
 
 ## SUPPORT
 

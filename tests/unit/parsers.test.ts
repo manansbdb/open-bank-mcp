@@ -14,7 +14,7 @@ describe("statement parsers", () => {
     const content = await readFile(path.join(fixtures, "sample.ofx"), "utf8");
     const parsed = parseOfx(content, "sample.ofx");
     expect(parsed.accounts[0]?.currency).toBe("EUR");
-    expect(parsed.accounts[0]?.ibanMasked).toBe("PT50****0154");
+    expect(parsed.accounts[0]?.ibanMasked).toBe("PT50****0001");
     expect(parsed.transactions).toHaveLength(2);
     expect(parsed.transactions[0]?.amount).toBe(-54.2);
     expect(parsed.balances[0]?.current).toBe(2840.55);
@@ -31,7 +31,7 @@ describe("statement parsers", () => {
   it("parses CAMT.053 XML", async () => {
     const content = await readFile(path.join(fixtures, "sample.camt053.xml"), "utf8");
     const parsed = parseCamt053(content);
-    expect(parsed.accounts[0]?.ibanMasked).toBe("DE89****3000");
+    expect(parsed.accounts[0]?.ibanMasked).toBe("DE89****0000");
     expect(parsed.transactions).toHaveLength(2);
     expect(parsed.transactions[0]?.amount).toBe(-13.99);
     expect(parsed.transactions[1]?.amount).toBe(3200);

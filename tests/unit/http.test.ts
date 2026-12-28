@@ -47,7 +47,7 @@ describe("retry, errors and redaction", () => {
   });
 
   it("masks IBANs and redacts bearer tokens", () => {
-    expect(maskIban("PT50000201231234567890154")).toBe("PT50****0154");
+    expect(maskIban("PT50TEST00000000000000001")).toBe("PT50****0001");
     expect(redactSecrets("Authorization: Bearer abc.def.ghi")).toContain("[redacted]");
   });
 });
