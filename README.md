@@ -1,2 +1,235 @@
-# open-bank-mcp
-Open-source read-only MCP server for personal finance &amp; banking across all of Europe (EU/EEA/UK/CH PSD2) and South America (Open Finance + OFX/CSV/CAMT.053/MT940).
+<p align="center">
+  <img src="assets/banner.svg" alt="open-bank-mcp-server banner" width="100%" />
+</p>
+
+<p align="center">
+  <img alt="MIT License" src="https://img.shields.io/badge/license-MIT-green.svg" />
+  <img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-strict-3178C6.svg" />
+  <img alt="MCP" src="https://img.shields.io/badge/MCP-server-6E56CF.svg" />
+  <img alt="Europe + South America" src="https://img.shields.io/badge/coverage-Europe%20%2B%20South%20America-0EA5E9.svg" />
+  <img alt="Read-Only" src="https://img.shields.io/badge/access-read--only-F59E0B.svg" />
+  <img alt="CI" src="https://github.com/manansbdb/open-bank-mcp/actions/workflows/ci.yml/badge.svg" />
+</p>
+
+# open-bank-mcp-server
+
+Open-source, MIT-licensed **Model Context Protocol** server for strictly read-only personal finance and banking organisation across **all of Europe** and **all of South America**. The default path is 100% free and offline: local statements plus a built-in demo dataset. Live PSD2 / Open Finance access is optional and bring-your-own-key.
+
+Servidor MCP open-source, licença MIT, para organização de finanças pessoais e banca **somente leitura** em **toda a Europa** e **toda a América do Sul**. O caminho padrão é 100% gratuito e offline: extratos locais e um dataset de demonstração. O acesso live PSD2 / Open Finance é opcional e usa as suas próprias chaves (BYOK).
+
+## What it does / O que faz
+
+**English**
+
+- Reads OFX/QFX, ISO 20022 CAMT.053, SWIFT MT940/STA and CSV exports from major EU and LATAM banks.
+- Optionally connects to Enable Banking, GoCardless Bank Account Data, Pluggy and Belvo with your own credentials.
+- Normalises multi-currency accounts, balances and transactions.
+- Auto-categorises spending with bilingual EN/PT/ES/EU rules, detects recurring bills, tracks budgets, and flags spending spikes.
+- Exposes everything through MCP tools and resources for Cursor, Claude Desktop, OpenCode and other MCP clients.
+
+**Português**
+
+- Lê OFX/QFX, ISO 20022 CAMT.053, SWIFT MT940/STA e CSV de bancos europeus e latino-americanos.
+- Liga-se opcionalmente a Enable Banking, GoCardless Bank Account Data, Pluggy e Belvo com as suas credenciais.
+- Normaliza contas, saldos e movimentos em várias moedas.
+- Categoriza gastos com regras bilingues, deteta contas recorrentes, acompanha orçamentos e assinala picos de despesa.
+- Expõe tudo através de ferramentas e recursos MCP.
+
+## Architecture
+
+```mermaid
+flowchart LR
+  Client[MCP client<br/>Cursor / Claude Desktop / OpenCode] -->|stdio or Streamable HTTP| Server[open-bank-mcp-server]
+  Server --> Tools[openbank_* tools]
+  Server --> Resources[openbank:// resources]
+  Tools --> Engine[Categorizer · Recurring · Cashflow · Budgets]
+  Engine --> Providers{BankProvider}
+  Providers --> Local[local<br/>OFX CAMT.053 MT940 CSV + demo]
+  Providers --> EB[enable-banking<br/>PSD2 BYOK]
+  Providers --> GC[gocardless<br/>PSD2 BYOK]
+  Providers --> PL[pluggy<br/>Open Finance BYOK]
+  Providers --> BV[belvo<br/>LATAM BYOK]
+```
+
+## Supported countries / Países suportados
+
+### Europe (32)
+
+| Code | Country | Currencies | Live rails / providers |
+| --- | --- | --- | --- |
+| AT | Austria | EUR | SEPA · Enable Banking · GoCardless · local |
+| BE | Belgium | EUR | SEPA · Enable Banking · GoCardless · local |
+| BG | Bulgaria | BGN, EUR | SEPA, BISERA · Enable Banking · GoCardless · local |
+| HR | Croatia | EUR | SEPA · Enable Banking · GoCardless · local |
+| CY | Cyprus | EUR | SEPA · Enable Banking · GoCardless · local |
+| CZ | Czechia | CZK, EUR | SEPA, CERTIS · Enable Banking · GoCardless · local |
+| DK | Denmark | DKK, EUR | SEPA, Straksclearing · Enable Banking · GoCardless · local |
+| EE | Estonia | EUR | SEPA · Enable Banking · GoCardless · local |
+| FI | Finland | EUR | SEPA, Siirto · Enable Banking · GoCardless · local |
+| FR | France | EUR | SEPA · Enable Banking · GoCardless · local |
+| DE | Germany | EUR | SEPA · Enable Banking · GoCardless · local |
+| GR | Greece | EUR | SEPA · Enable Banking · GoCardless · local |
+| HU | Hungary | HUF, EUR | SEPA, GIRO · Enable Banking · GoCardless · local |
+| IE | Ireland | EUR | SEPA · Enable Banking · GoCardless · local |
+| IT | Italy | EUR | SEPA · Enable Banking · GoCardless · local |
+| LV | Latvia | EUR | SEPA · Enable Banking · GoCardless · local |
+| LT | Lithuania | EUR | SEPA · Enable Banking · GoCardless · local |
+| LU | Luxembourg | EUR | SEPA · Enable Banking · GoCardless · local |
+| MT | Malta | EUR | SEPA · Enable Banking · GoCardless · local |
+| NL | Netherlands | EUR | SEPA, iDEAL · Enable Banking · GoCardless · local |
+| PL | Poland | PLN, EUR | SEPA, Elixir · Enable Banking · GoCardless · local |
+| PT | Portugal | EUR | SEPA, MB WAY · Enable Banking · GoCardless · local |
+| RO | Romania | RON, EUR | SEPA, ReGIS · Enable Banking · GoCardless · local |
+| SK | Slovakia | EUR | SEPA · Enable Banking · GoCardless · local |
+| SI | Slovenia | EUR | SEPA · Enable Banking · GoCardless · local |
+| ES | Spain | EUR | SEPA, Bizum · Enable Banking · GoCardless · local |
+| SE | Sweden | SEK, EUR | SEPA, Swish · Enable Banking · GoCardless · local |
+| NO | Norway | NOK, EUR | SEPA, NICS, Vipps · Enable Banking · GoCardless · local |
+| IS | Iceland | ISK, EUR | SEPA · Enable Banking · GoCardless · local |
+| LI | Liechtenstein | CHF, EUR | SEPA, SIC · Enable Banking · GoCardless · local |
+| GB | United Kingdom | GBP, EUR | Faster Payments, BACS, CHAPS · Enable Banking · GoCardless · local |
+| CH | Switzerland | CHF, EUR | SIC, SEPA · Enable Banking · local |
+
+### South America (12)
+
+| Code | Country | Currencies | Live rails / providers |
+| --- | --- | --- | --- |
+| BR | Brazil | BRL | PIX, TED, Boleto, Open Finance · Pluggy · Belvo · local |
+| AR | Argentina | ARS, USD | Transferencias 3.0 · Belvo · local |
+| CL | Chile | CLP, USD | TEF · Belvo · local |
+| CO | Colombia | COP, USD | ACH, Transfiya · Belvo · Pluggy · local |
+| PE | Peru | PEN, USD | CCE, Yape · Belvo · local |
+| UY | Uruguay | UYU, USD | SPI · local |
+| PY | Paraguay | PYG, USD | SIPAP · local |
+| EC | Ecuador | USD | SPI · local |
+| BO | Bolivia | BOB, USD | ACH · local |
+| VE | Venezuela | VES, USD | SIMF · local |
+| GY | Guyana | GYD, USD | ACH · local |
+| SR | Suriname | SRD, USD | SWIFT · local |
+
+## Install & Quick Start
+
+### English
+
+```bash
+npx open-bank-mcp-server --demo
+```
+
+From a clone:
+
+```bash
+git clone https://github.com/manansbdb/open-bank-mcp.git
+cd open-bank-mcp
+npm install
+npm run build
+OPEN_BANK_DEMO=true node dist/index.js --demo
+```
+
+Claude Desktop (`claude_desktop_config.json`):
+
+```json
+{
+  "mcpServers": {
+    "open-bank": {
+      "command": "npx",
+      "args": ["-y", "open-bank-mcp-server", "--demo"]
+    }
+  }
+}
+```
+
+Cursor (`.cursor/mcp.json`):
+
+```json
+{
+  "mcpServers": {
+    "open-bank": {
+      "command": "npx",
+      "args": ["-y", "open-bank-mcp-server", "--demo"]
+    }
+  }
+}
+```
+
+Local statements:
+
+```bash
+export OPEN_BANK_DATA_DIR="$HOME/statements"
+npx open-bank-mcp-server
+```
+
+Streamable HTTP:
+
+```bash
+PORT=3000 npx open-bank-mcp-server --http --demo
+```
+
+### Português
+
+```bash
+npx open-bank-mcp-server --demo
+```
+
+A partir do repositório:
+
+```bash
+git clone https://github.com/manansbdb/open-bank-mcp.git
+cd open-bank-mcp
+npm install
+npm run build
+OPEN_BANK_DEMO=true node dist/index.js --demo
+```
+
+Claude Desktop e Cursor usam o mesmo bloco `mcpServers` acima. Para extratos locais, defina `OPEN_BANK_DATA_DIR`. O modo `--demo` carrega contas de exemplo em EUR, BRL e GBP.
+
+## MCP tools
+
+| Tool | Purpose |
+| --- | --- |
+| `openbank_list_supported_countries` | Europe + South America coverage |
+| `openbank_list_providers` | local / Enable Banking / GoCardless / Pluggy / Belvo |
+| `openbank_list_accounts` | Normalised accounts, masked IBANs |
+| `openbank_get_balances` | Current balances |
+| `openbank_search_transactions` | Filter, search, paginate |
+| `openbank_import_statement` | Parse a local statement file |
+| `openbank_get_cashflow_summary` | Income, expenses, savings rate, spikes |
+| `openbank_detect_recurring` | Subscriptions and upcoming bills |
+| `openbank_check_budgets` | Monthly budget utilisation |
+| `openbank_export_report` | JSON or Markdown snapshot |
+
+Resources: `openbank://countries`, `openbank://providers`, `openbank://categories`, `openbank://demo/summary`.
+
+## Optional BYOK live providers
+
+Copy `.env.example`. Live providers stay disabled until credentials exist. This server only reads accounts, balances and transactions. It never initiates transfers, payments, Item updates or consent mutations.
+
+- Enable Banking: `ENABLE_BANKING_APP_ID`, `ENABLE_BANKING_PRIVATE_KEY_PATH`, `ENABLE_BANKING_SESSION_IDS`
+- GoCardless: `GOCARDLESS_SECRET_ID`, `GOCARDLESS_SECRET_KEY`
+- Pluggy: `PLUGGY_CLIENT_ID`, `PLUGGY_CLIENT_SECRET`, `PLUGGY_ITEM_IDS`
+- Belvo: `BELVO_SECRET_ID`, `BELVO_SECRET_PASSWORD`, `BELVO_ENV`
+
+## Security & Privacy
+
+- Strictly read-only banking access.
+- Secrets, tokens and full IBANs are never logged. Account identifiers are masked.
+- Local HTTP binds to `127.0.0.1`.
+- Demo mode needs no bank connection and no API keys.
+- Custom rules and budgets stay on your machine (`OPEN_BANK_RULES_PATH`, `OPEN_BANK_BUDGETS_PATH`).
+
+## Development
+
+```bash
+npm install
+npm run build
+npm test
+```
+
+## SUPPORT
+
+If this project helps you, you can support development with Bitcoin:
+
+`bc1q0qfnlnxyum9u45stzxe0a7jnhtj4j0usfkqdjw`
+
+## License
+
+MIT. See [LICENSE](LICENSE).

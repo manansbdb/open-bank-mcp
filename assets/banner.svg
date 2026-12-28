@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="280" viewBox="0 0 1200 280" role="img" aria-labelledby="title desc">
+  <title id="title">open-bank-mcp-server</title>
+  <desc id="desc">Read-only personal finance MCP server for Europe and South America</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b1f3a"/>
+      <stop offset="55%" stop-color="#12355b"/>
+      <stop offset="100%" stop-color="#0e7490"/>
+    </linearGradient>
+    <linearGradient id="coin" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fbbf24"/>
+      <stop offset="100%" stop-color="#f59e0b"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="280" rx="24" fill="url(#bg)"/>
+  <circle cx="1040" cy="70" r="90" fill="#22d3ee" opacity="0.12"/>
+  <circle cx="160" cy="230" r="110" fill="#38bdf8" opacity="0.10"/>
+  <g transform="translate(72 78)">
+    <rect x="0" y="28" width="150" height="96" rx="12" fill="#082f49" stroke="#67e8f9" stroke-width="3"/>
+    <rect x="18" y="48" width="114" height="12" rx="4" fill="#67e8f9"/>
+    <rect x="18" y="72" width="78" height="10" rx="4" fill="#a5f3fc" opacity="0.8"/>
+    <circle cx="128" cy="96" r="16" fill="url(#coin)"/>
+    <text x="128" y="101" text-anchor="middle" font-family="Georgia, serif" font-size="16" fill="#0f172a">€</text>
+  </g>
+  <text x="260" y="118" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="46" font-weight="700" fill="#f8fafc">open-bank-mcp-server</text>
+  <text x="260" y="162" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="22" fill="#bae6fd">Read-only personal finance MCP · Europe + South America</text>
+  <text x="260" y="198" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="18" fill="#e0f2fe">OFX · CAMT.053 · MT940 · CSV · PSD2 · Open Finance · Demo mode</text>
+</svg>

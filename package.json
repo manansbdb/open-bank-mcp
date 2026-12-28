@@ -1,0 +1,56 @@
+{
+  "name": "open-bank-mcp-server",
+  "version": "1.0.0",
+  "description": "Read-only MCP server for personal finance and banking across Europe and South America",
+  "type": "module",
+  "license": "MIT",
+  "author": "open-bank-mcp contributors",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/manansbdb/open-bank-mcp.git"
+  },
+  "homepage": "https://github.com/manansbdb/open-bank-mcp#readme",
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "open-banking",
+    "psd2",
+    "open-finance",
+    "personal-finance",
+    "europe",
+    "south-america"
+  ],
+  "bin": {
+    "open-bank-mcp-server": "./dist/index.js"
+  },
+  "main": "./dist/index.js",
+  "files": [
+    "dist",
+    "assets",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "start": "node dist/index.js",
+    "dev": "tsx src/index.ts",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.test.json --noEmit",
+    "prepublishOnly": "npm run build"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.3",
+    "fast-xml-parser": "^5.2.5",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2",
+    "vitest": "^3.0.5"
+  }
+}
