@@ -12,7 +12,7 @@ npm run build
 npm test
 ```
 
-Use Node.js 18 or newer. Keep TypeScript `strict` mode passing and do not introduce `any`.
+Use Node.js 20 or newer for development and tests. Keep TypeScript `strict` mode passing and do not introduce `any`.
 
 ## How to add a bank or CSV adapter
 
@@ -30,7 +30,7 @@ npm run build
 npm test
 ```
 
-Pull requests should keep `npm run build` and `npm test` green. CI runs the same commands on Node 18, 20, and 22.
+Pull requests should keep `npm run build` and `npm test` green. CI runs the same commands on Node 20, 22, and 24.
 
 ## Security and privacy rules for contributions
 
