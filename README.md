@@ -3,12 +3,12 @@
 </p>
 
 <p align="center">
-  <img alt="MIT License" src="https://img.shields.io/badge/license-MIT-green.svg" />
-  <img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-strict-3178C6.svg" />
-  <img alt="MCP" src="https://img.shields.io/badge/MCP-server-6E56CF.svg" />
-  <img alt="Europe + South America" src="https://img.shields.io/badge/coverage-Europe%20%2B%20South%20America-0EA5E9.svg" />
-  <img alt="Read-Only" src="https://img.shields.io/badge/access-read--only-F59E0B.svg" />
-  <img alt="CI" src="https://github.com/manansbdb/open-bank-mcp/actions/workflows/ci.yml/badge.svg" />
+  <img alt="MIT License" src="https://img.shields.io/badge/license-MIT-green?style=for-the-badge" />
+  <img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-strict-3178C6?style=for-the-badge" />
+  <img alt="MCP" src="https://img.shields.io/badge/MCP-server-6E56CF?style=for-the-badge" />
+  <img alt="Europe + South America" src="https://img.shields.io/badge/coverage-Europe%20%2B%20South%20America-0EA5E9?style=for-the-badge" />
+  <img alt="Read-Only" src="https://img.shields.io/badge/access-read--only-F59E0B?style=for-the-badge" />
+  <img alt="CI" src="https://img.shields.io/github/actions/workflow/status/manansbdb/open-bank-mcp/ci.yml?branch=main&label=CI&style=for-the-badge" />
 </p>
 
 # open-bank-mcp-server
