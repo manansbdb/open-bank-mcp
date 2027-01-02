@@ -39,6 +39,8 @@ Servidor MCP open-source, licença MIT, para organização de finanças pessoais
 
 ```mermaid
 flowchart LR
+  accTitle: open-bank-mcp architecture
+  accDescr: An MCP client talks to the server over stdio or Streamable HTTP; tools and resources use an analysis engine that reads from local files or bring-your-own-key bank providers.
   Client[MCP client<br/>Cursor / Claude Desktop / OpenCode] -->|stdio or Streamable HTTP| Server[open-bank-mcp-server]
   Server --> Tools[openbank_* tools]
   Server --> Resources[openbank:// resources]
@@ -49,6 +51,15 @@ flowchart LR
   Providers --> GC[gocardless<br/>PSD2 BYOK]
   Providers --> PL[pluggy<br/>Open Finance BYOK]
   Providers --> BV[belvo<br/>LATAM BYOK]
+
+  classDef client fill:#0ea5e9,stroke:#0369a1,color:#fff
+  classDef core fill:#8b5cf6,stroke:#6d28d9,color:#fff
+  classDef prov fill:#f59e0b,stroke:#b45309,color:#111
+  classDef local fill:#22c55e,stroke:#15803d,color:#fff
+  class Client client
+  class Server,Tools,Resources,Engine core
+  class Providers,EB,GC,PL,BV prov
+  class Local local
 ```
 
 ## Supported countries / Países suportados
